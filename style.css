@@ -431,3 +431,23 @@ table.t tbody tr{transition:background .1s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 :root[data-theme=dark] .kft{background:#0f1729}
 :root[data-theme=dark] .skel{background:linear-gradient(90deg,#16213a 25%,#1e2b47 37%,#16213a 63%);background-size:400% 100%}
+/* وضع الصيانة */
+.maintbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 22px 0;padding:11px 16px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:14px;animation:vin .25s ease-out both}
+.maintbar span{flex:1;min-width:220px}
+.maintbar.adm{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.cshell .maintbar{margin:10px 14px 0}
+#mtBtn.bad{animation:mtpulse 2s ease-in-out infinite}
+@keyframes mtpulse{50%{box-shadow:0 0 0 5px rgba(220,38,38,.18)}}
+#maintOv{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;padding:20px;background:rgba(8,12,24,.78);backdrop-filter:blur(6px);animation:vin .25s ease-out both}
+.mtbox{background:var(--card);color:var(--ink);border-radius:22px;padding:30px 28px;max-width:460px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.mtbox h2{margin:6px 0 8px;font-size:24px}
+.mtbox p{margin:6px 0;font-size:16px}
+.mtic{font-size:54px;line-height:1;animation:mtspin 3s ease-in-out infinite;display:inline-block}
+@keyframes mtspin{50%{transform:rotate(-18deg)}}
+.mtopt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,background .15s}
+.mtopt:has(input:checked){border-color:var(--pri);background:var(--pri-soft)}
+.mtopt input{margin-top:4px}
+.mtopt div{display:flex;flex-direction:column;gap:3px}
+.mtopt span{color:var(--ink2);font-size:13px}
+:root[data-theme=dark] .maintbar{background:#3b0d0d;border-color:#7f1d1d;color:#fecaca}
+:root[data-theme=dark] .maintbar.adm{background:#3a2a06;border-color:#78530c;color:#fde68a}
