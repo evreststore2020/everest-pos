@@ -157,6 +157,18 @@ table.t tr.click{cursor:pointer}
 table.t td.n,table.t th.n{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
 table.t tfoot td{font-weight:800;background:#f8fafd;border-top:1px solid var(--line)}
 table.t tr.void td{color:var(--ink3);text-decoration:line-through}
+/* ترتيب بالعمود + فلترة سريعة */
+table.t th.srt{cursor:pointer;user-select:none;transition:color .15s,background .15s}
+table.t th.srt:hover{color:var(--pri);background:color-mix(in srgb,var(--pri) 6%,#f8fafd)}
+table.t th.srt::after{content:'⇅';margin-inline-start:5px;opacity:.28;font-size:11px;font-weight:400}
+table.t th.srt.asc::after{content:'▲';opacity:.9;color:var(--pri)}
+table.t th.srt.desc::after{content:'▼';opacity:.9;color:var(--pri)}
+table.t th.asc,table.t th.desc{color:var(--pri)}
+.tbar{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.tbar .tq{position:relative;flex:0 1 300px}
+.tbar .tq svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;opacity:.45;pointer-events:none}
+.tbar .tq .in{padding-right:32px;height:34px;font-size:13px}
+:root[data-theme=dark] table.t th.srt:hover{background:#16213a}
 
 /* ---------- POS ---------- */
 .pos{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:16px;height:calc(100vh - 104px)}
