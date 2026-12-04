@@ -41,18 +41,80 @@ svg.ic{width:18px;height:18px;flex:none}
 .logo svg.ic{width:24px;height:24px}
 
 /* ---------- Owner layout (sidebar) ---------- */
-.shell{display:grid;grid-template-columns:256px 1fr;min-height:100vh}
-.side{background:linear-gradient(180deg,#0b1324 0%,#101b33 100%);color:#aab6cc;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
-.side .brand{display:flex;align-items:center;gap:12px;padding:20px 18px 16px}
+.shell{display:grid;grid-template-columns:264px 1fr;min-height:100vh;transition:grid-template-columns .28s cubic-bezier(.4,0,.2,1)}
+.side{background:linear-gradient(180deg,#0b1324 0%,#101b33 100%);color:#aab6cc;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.14) transparent;isolation:isolate}
+.side::-webkit-scrollbar{width:6px}.side::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:9px}
+/* لمسة فنية: هالات ملونة ونقط خفيفة ورا اللوجو */
+.sart{position:absolute;inset:0 0 auto 0;height:260px;z-index:-1;pointer-events:none;overflow:hidden;
+  background:radial-gradient(180px 140px at 85% 10%,color-mix(in srgb,var(--pri) 55%,transparent),transparent 70%),radial-gradient(160px 120px at 10% 55%,rgba(251,191,36,.22),transparent 70%),radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px) 0 0/14px 14px;
+  -webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);animation:sartf 14s ease-in-out infinite alternate}
+@keyframes sartf{to{background-position:0 0,0 0,7px 7px;filter:hue-rotate(25deg)}}
+.side .brand{position:relative;display:flex;align-items:center;gap:12px;padding:20px 16px 16px}
+.side .brand .bt{min-width:0;flex:1}
 .side .brand b{display:block;color:#fff;font-size:15px;line-height:1.3}
-.side .brand span{font-size:11px;color:#7c8aa5}
-.side nav{padding:6px 12px;flex:1}
-.side nav .grp{font-size:11px;color:#5d6b86;padding:16px 10px 6px;font-weight:800;letter-spacing:.2px}
-.side nav a{position:relative;display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;color:#b4c0d6;font-weight:600;margin:1px 0;transition:.12s}
-.side nav a:hover{background:rgba(255,255,255,.05);color:#fff}
-.side nav a.on{background:linear-gradient(90deg,rgba(59,130,246,.0),rgba(59,130,246,.22));color:#fff}
-.side nav a.on::before{content:'';position:absolute;inset-inline-start:-12px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:#60a5fa}
-.side nav a svg{width:18px;height:18px;flex:none;opacity:.85}
+.side .brand span{font-size:11px;color:#9fb0cc}
+.nmini{all:unset;cursor:pointer;flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;color:#9fb0cc;background:rgba(255,255,255,.06);transition:.15s}
+.nmini:hover{background:rgba(255,255,255,.14);color:#fff}
+.nmini svg{width:16px;height:16px}
+.side nav{position:relative;padding:4px 12px 8px;flex:1}
+/* المجموعات */
+.ngrp{margin-top:6px}
+.side nav .grp{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;position:relative;overflow:hidden;padding:10px 10px 6px;border-radius:8px;font-size:11.5px;font-weight:800;color:#7484a3;letter-spacing:.2px;transition:color .15s}
+.side nav .grp:hover{color:#dbe4f3}
+.gdot{width:7px;height:7px;border-radius:50%;background:var(--gh);box-shadow:0 0 0 3px color-mix(in srgb,var(--gh) 22%,transparent);flex:none}
+.gl{flex:1;text-align:start}
+.gc{font-size:10px;font-weight:800;min-width:18px;height:18px;padding:0 5px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.06);color:#8fa0bf;opacity:0;transition:opacity .15s}
+.grp:hover .gc,.ngrp.fold .gc{opacity:1}
+.gch{width:14px;height:14px;opacity:.55;transition:transform .25s}
+.ngrp.fold .gch{transform:rotate(90deg)}
+.ngrp.fold.hason .grp{color:#fff}
+.ngrp.fold.hason .gdot{animation:gpulse 1.6s ease-in-out infinite}
+@keyframes gpulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--gh) 8%,transparent)}}
+.gi{display:grid;grid-template-rows:1fr;transition:grid-template-rows .25s cubic-bezier(.4,0,.2,1)}
+.gi>div{overflow:hidden;min-height:0}
+.ngrp.fold .gi{grid-template-rows:0fr}
+/* العناصر */
+.side nav a{position:relative;z-index:1;overflow:hidden;display:flex;align-items:center;gap:11px;padding:7px 10px;border-radius:12px;color:#b8c4da;font-weight:600;margin:2px 0;transition:color .15s,transform .15s,background .15s}
+.nic{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;color:var(--gh);background:color-mix(in srgb,var(--gh) 13%,transparent);border:1px solid color-mix(in srgb,var(--gh) 20%,transparent);transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s,box-shadow .2s}
+.nic svg{width:17px;height:17px}
+.nt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side nav a:hover{color:#fff;background:rgba(255,255,255,.04)}
+.side nav a:hover .nic{transform:translateY(-1px) scale(1.08) rotate(-4deg);background:color-mix(in srgb,var(--gh) 24%,transparent)}
+.side nav a:active{transform:scale(.98)}
+.side nav a.on{color:#fff;font-weight:800;background:none}
+.side nav a.on .nic{color:#0b1324;background:var(--gh);border-color:transparent;box-shadow:0 6px 16px -4px color-mix(in srgb,var(--gh) 70%,transparent)}
+.side nav a .nbadge{animation:nbpop .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes nbpop{from{transform:scale(0)}}
+/* المؤشر اللي بيتزحلق */
+.nind{position:absolute;inset-inline:12px;top:0;z-index:0;border-radius:12px;opacity:0;pointer-events:none;
+  background:linear-gradient(270deg,color-mix(in srgb,var(--gh,#60a5fa) 26%,transparent),color-mix(in srgb,var(--gh,#60a5fa) 6%,transparent));
+  border:1px solid color-mix(in srgb,var(--gh,#60a5fa) 30%,transparent);
+  transition:transform .35s cubic-bezier(.34,1.3,.64,1),height .25s,opacity .2s,background .3s}
+.nind::before{content:'';position:absolute;inset-inline-start:-12px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--gh,#60a5fa);box-shadow:0 0 12px var(--gh,#60a5fa)}
+/* موجة اللمس */
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.16);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none;z-index:-1}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+/* وضع الأيقونات بس (للشاشات الكبيرة) */
+@media (min-width:861px){
+  .shell.mini{grid-template-columns:78px 1fr}
+  .shell.mini .side .brand{flex-direction:column;padding:14px 8px 10px;gap:8px}
+  .shell.mini .side .brand>:first-child{width:52px!important;height:34px!important}
+  .shell.mini .bt,.shell.mini .gl,.shell.mini .gc,.shell.mini .gch,.shell.mini .nt,.shell.mini .me .mt,.shell.mini .me .btn span{display:none}
+  .shell.mini .side nav{padding-inline:10px}
+  .shell.mini .side nav .grp{justify-content:center;padding:10px 0 4px}
+  .shell.mini .ngrp.fold .gi{grid-template-rows:1fr}
+  .shell.mini .side nav a{justify-content:center;padding:6px 0}
+  .shell.mini .nind{inset-inline:10px}
+  .shell.mini .nind::before{inset-inline-start:-10px}
+  .shell.mini .side .me{margin:8px;padding:8px}
+  .shell.mini .side .me .row{justify-content:center}
+  .shell.mini .side .me .mb2{flex-direction:column;align-items:center}
+}
+.sideback{display:none}
+/* الشريط اللي فوق: مايطلعش برّه الشاشة — بينزل سطر تاني لو مش واخد */
+.top{flex-wrap:wrap;row-gap:8px}
+.top>.sp{min-width:150px}
+@media (max-width:1500px){.top .kbtn span,.top .clock{display:none}}
 .side .me{margin:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);font-size:12px}
 .avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#f59e0b,#ef4444);flex:none}
 .side .me .row .btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08);color:#cbd5e1}
@@ -374,6 +436,11 @@ tr.fresh td{animation:flash 2.5s ease-out}
   .shell{grid-template-columns:1fr}
   .side{position:fixed;inset:0 0 0 auto;width:268px;z-index:90;transform:translateX(100%);transition:.2s}
   .side.open{transform:none;box-shadow:-10px 0 40px rgba(0,0,0,.3)}
+  .side{transition:transform .3s cubic-bezier(.4,0,.2,1)}
+  .sideback{display:block;position:fixed;inset:0;z-index:89;background:rgba(5,8,22,.5);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s}
+  .side.open+.sideback{opacity:1;pointer-events:auto}
+  .side nav a{padding:9px 10px}
+  .nmini{display:none}
   .btn.menu-btn{display:inline-flex}
   .content,.cshell .content{padding:14px}
   .pos{grid-template-columns:minmax(0,1fr);height:auto}
@@ -425,7 +492,6 @@ kbd{display:inline-block;font:600 11px/1 var(--font);padding:3px 6px;border-radi
 .btn:focus-visible,.in:focus-visible,a:focus-visible,.ki:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 .card.stat{transition:transform .15s,box-shadow .15s}
 .card.stat:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(15,23,42,.05),0 12px 28px -10px rgba(15,23,42,.18)}
-.side nav a.on{box-shadow:inset 3px 0 0 var(--pri)}
 table.t tbody tr{transition:background .1s}
 .modal .mf .btn{min-width:84px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
