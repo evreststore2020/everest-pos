@@ -494,7 +494,9 @@ kbd{display:inline-block;font:600 11px/1 var(--font);padding:3px 6px;border-radi
 .card.stat:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(15,23,42,.05),0 12px 28px -10px rgba(15,23,42,.18)}
 table.t tbody tr{transition:background .1s}
 .modal .mf .btn{min-width:84px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* الجهاز قافل الحركات؟ بنحترمه، إلا لو صاحبه اختار "زينة بحركة" من زرار 🎨 */
+@media (prefers-reduced-motion:reduce){:root:not([data-fx=full]) *,:root:not([data-fx=full]) *::before,:root:not([data-fx=full]) *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+:root[data-fx=still] *,:root[data-fx=still] *::before,:root[data-fx=still] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 :root[data-theme=dark] .kft{background:#0f1729}
 :root[data-theme=dark] .skel{background:linear-gradient(90deg,#16213a 25%,#1e2b47 37%,#16213a 63%);background-size:400% 100%}
 /* خانة "اختار أو اكتب" والقوايم اللي بتتبحث */
@@ -537,3 +539,99 @@ input.cbxin{padding-left:30px;background-image:url("data:image/svg+xml,%3Csvg xm
 .mtopt span{color:var(--ink2);font-size:13px}
 :root[data-theme=dark] .maintbar{background:#3b0d0d;border-color:#7f1d1d;color:#fecaca}
 :root[data-theme=dark] .maintbar.adm{background:#3a2a06;border-color:#78530c;color:#fde68a}
+
+/* =====================================================================
+   الزينة: دهانات وجبل إفرست — data-fx: full بحركة، still من غير حركة، off الشكل البسيط (زرار 🎨)
+   المتصفح القديم اللي مايفهمش الجزء ده بيفضل على الشكل العادي
+   ===================================================================== */
+:root{--ac:#fdb515;
+  --ridge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 160'%3E%3Cpath fill='%23fff' opacity='.15' d='M0 160V110L70 70L110 92L190 30L250 84L300 60L360 104L440 44L510 96L560 78L600 110V160Z'/%3E%3Cpath fill='%23fff' opacity='.3' d='M190 30L166 49L178 46L187 56L196 45L212 50ZM440 44L420 59L431 57L439 66L448 56L460 59Z'/%3E%3Cpath fill='%23fff' opacity='.12' d='M0 160V132L90 104L150 128L240 90L330 134L400 112L480 138L540 116L600 132V160Z'/%3E%3C/svg%3E");
+  --drip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0H390V4H352Q347 4 347 7V8a4 4 0 0 1-8 0V7Q339 4 334 4H214Q209 4 209 8V10a4 4 0 0 1-8 0V8Q201 5.500 199 5.500T197 7a3 3 0 0 1-6 0Q191 4 186 4H83Q78 4 78 6.500a3.500 3.500 0 0 1-7 0Q71 4 66 4H0Z'/%3E%3C/svg%3E");
+  --brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M118 6C100 2 75 2 50 4S12 3 1 5C8 7 25 6 40 7.500S80 8 100 10C110 10 119 9 118 6ZM62 10.500C42 9 22 9 9 9.500C22 11 42 11 62 11.500Z'/%3E%3C/svg%3E");
+  --plaster:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='4' stitchTiles='stitch' seed='7'/%3E%3CfeDiffuseLighting surfaceScale='1.6' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='62'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .14 0 0 0 0 .28 -.27 0 0 0 .25'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+:root:is([data-fx=full],[data-fx=still]){
+  &:not([data-theme=dark]){--bg:color-mix(in srgb,var(--pri) 3%,#f3f5fa)}
+  /* تكتشر حيطة خفيف ورا الشاشة */
+  .main,.cshell,.login-side{background:var(--plaster) 0 0/260px}
+  .cart .tot .grand,.hero{background-blend-mode:normal}
+  /* ضربة فرشة تحت اسم الشاشة والتبويب المفتوح وعنوان النافذة */
+  #vt{position:relative;width:fit-content;z-index:0}
+  #vt::after,.modal .mh::after,.tabs button.on::after{content:'';position:absolute;pointer-events:none;background:var(--ac);-webkit-mask:var(--brush) 0 0/100% 100% no-repeat;mask:var(--brush) 0 0/100% 100% no-repeat}
+  #vt::after{z-index:-1;inset-inline:-6px;bottom:-5px;height:10px;opacity:.9}
+  #vt.ink::after{animation:fxink .5s cubic-bezier(.2,.8,.2,1) both}
+  .modal .mh{position:relative}
+  .modal .mh::after{inset-inline-start:18px;bottom:-4px;width:84px;height:8px}
+  .tabs button{position:relative}
+  .tabs button.on{border-color:transparent}
+  .tabs button.on::after{background:var(--pri);inset-inline:8px;bottom:-4px;height:8px;animation:fxink .35s ease-out both}
+  /* القايمة وشريط الكاشير: سلسلة جبال */
+  .side .brand{isolation:isolate;padding-bottom:38px}
+  .side .brand::after,.ctop::before{content:'';position:absolute;inset-inline:0;bottom:0;z-index:-1;pointer-events:none;background:var(--ridge) 0 100%/auto 100% repeat-x}
+  .side .brand::after{height:36px;opacity:.9}
+  .ctop::before{height:100%;opacity:.45}
+  /* الهيدر: السما بتتغير مع الوقت ورا الجبل */
+  .hero{position:relative;isolation:isolate;overflow:hidden;min-height:132px;background:radial-gradient(420px 220px at 20% 105%,var(--sun,#fdb515) 0%,transparent 70%),linear-gradient(245deg,var(--s1,#101d3f) 25%,var(--s2,#27407c));box-shadow:0 18px 40px -20px var(--s1,#101d3f)}
+  .hero p{color:#e3eaff}
+  .hero[data-sky=dawn]{--s1:#16284f;--s2:#50598f;--sun:#ffb347c4}
+  .hero[data-sky=day]{--s1:#0d3569;--s2:#1f6aa8;--sun:#ffe9a88c}
+  .hero[data-sky=dusk]{--s1:#24173f;--s2:#6d2d55;--sun:#ff9a3cb8}
+  .hero[data-sky=night]{--s1:#0a1226;--s2:#1c2c5a;--sun:#7aa2ff45}
+  .hero::before,.login-art::before,.portal::before{content:'';position:absolute;inset-inline:0;bottom:0;z-index:-1;pointer-events:none;background:var(--ridge) 0 100%/auto 100% repeat-x}
+  .hero::before{height:150px;background-position:-40px 100%}
+  .hero::after{content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:0;background:radial-gradient(1.3px 1.3px at 12% 24%,#fff,transparent),radial-gradient(1px 1px at 23% 48%,#fff,transparent),radial-gradient(1.500px 1.500px at 37% 16%,#fff,transparent),radial-gradient(1px 1px at 52% 38%,#fff,transparent),radial-gradient(1.300px 1.300px at 64% 14%,#fff,transparent),radial-gradient(1px 1px at 81% 20%,#fff,transparent),radial-gradient(1.400px 1.400px at 93% 42%,#fff,transparent)}
+  .hero[data-sky=night]::after{opacity:.8}.hero[data-sky=dusk]::after{opacity:.35}
+  .hero .qa .btn{background:rgba(8,14,34,.46);border-color:rgba(255,255,255,.24)}
+  .hero .qa .btn:hover{background:rgba(8,14,34,.68);border-color:var(--ac)}
+  .login-art,.portal{position:relative;isolation:isolate;overflow:hidden}
+  .login-art{background:radial-gradient(620px 420px at 30% 104%,#fdb51580,transparent 70%),linear-gradient(165deg,#0a1226,#1d2d5e 75%,#3a3a6e)}
+  .portal{background:radial-gradient(900px 420px at 50% 106%,#fdb5156b,transparent 70%),linear-gradient(165deg,#0a1226,#1d2d5e 75%,#3a3a6e)}
+  .login-art::before,.portal::before{height:min(38vh,300px)}
+  /* كارت الصنف: دهان سايح بلون القسم */
+  .pcard::before{height:14px;-webkit-mask:var(--drip) 0 0/390px 100% repeat-x;mask:var(--drip) 0 0/390px 100% repeat-x;transition:height .28s cubic-bezier(.34,1.3,.64,1)}
+  .pcard:nth-child(5n+2)::before{-webkit-mask-position:-150px 0;mask-position:-150px 0}.pcard:nth-child(5n+4)::before{-webkit-mask-position:-60px 0;mask-position:-60px 0}
+  .pcard:nth-child(5n)::before{-webkit-mask-position:-270px 0;mask-position:-270px 0}.pcard:nth-child(5n+3)::before{-webkit-mask-position:-215px 0;mask-position:-215px 0}
+  .pcard:hover::before{height:19px}
+  .pcard:hover{border-color:color-mix(in srgb,var(--cc) 45%,var(--line));box-shadow:0 12px 26px -14px var(--cc);transform:translateY(-2px)}
+  .pcard>*{position:relative}
+  /* بقعة دهان ورا الأرقام */
+  .stat::after{inset-inline-end:-26px;bottom:-34px;width:124px;height:108px;border-radius:58% 42% 38% 62%/52% 58% 42% 48%;background:color-mix(in srgb,var(--tone,var(--pri)) 9%,transparent);transition:border-radius .6s,transform .6s}
+  .stat:hover::after{border-radius:42% 58% 60% 40%/46% 40% 60% 54%;transform:scale(1.12) rotate(8deg)}
+  .stat{border-bottom:3px solid color-mix(in srgb,var(--tone,var(--pri)) 42%,var(--line))}
+  /* الصافي في الفاتورة */
+  .cart .tot .grand{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#101d3f,color-mix(in srgb,var(--pri) 55%,#101d3f))}
+  .cart .tot .grand::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--ridge) 0 100%/auto 100% repeat-x;opacity:.6}
+  /* الأزرار: لمعة وبقعة لون مكان الضغطة */
+  .btn.pri,.btn.ok,.mtile{position:relative;overflow:hidden}
+  .btn.pri::after,.btn.ok::after{content:'';position:absolute;inset:0 auto 0 -60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-18deg)}
+  .btn.pri:hover::after,.btn.ok:hover::after{left:125%;transition:left .6s ease-out}
+  .dab{position:absolute;z-index:0;border-radius:54% 46% 40% 60%/50% 58% 42% 50%;pointer-events:none;background:var(--dab,rgba(255,255,255,.35));animation:fxdab .5s ease-out forwards}
+  /* الجداول: أهدى حاجة، سطر متظلل وعلامة لون على السطر اللي واقف عليه */
+  table.t tbody tr:nth-child(even) td{background-color:color-mix(in srgb,var(--pri) 2.5%,transparent)}
+  table.t tbody tr:hover td{background-color:color-mix(in srgb,var(--pri) 7%,transparent)}
+  table.t tbody tr:hover td:first-child{box-shadow:inset -3px 0 0 var(--ac)}
+  table.t th{border-bottom:2px solid color-mix(in srgb,var(--pri) 28%,var(--line))}
+  .bars .b i{background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 60%,#fff),var(--pri))}
+  .bars .b:last-child i{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 70%,#fff),var(--ac))}
+  .vin .bars .b i{transform-origin:bottom;animation:fxgrow .55s cubic-bezier(.2,.9,.3,1.1) both}
+  .vin .alert-tile,.vin .grid>.stat{animation:vin .3s ease-out both}
+  .vin :is(.alert-tile,.stat):nth-child(2){animation-delay:.05s}.vin :is(.alert-tile,.stat):nth-child(3){animation-delay:.1s}.vin :is(.alert-tile,.stat):nth-child(n+4){animation-delay:.15s}
+  /* مفيش بيانات: جردل دهان بدل الفراغ */
+  .empty:not(.bad)::before{content:'';display:block;width:74px;height:70px;margin:0 auto 10px;opacity:.85;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 70' fill='none'%3E%3Cpath d='M14 24C14 2 56 2 56 24' stroke='%2394a3b8' stroke-width='2.500'/%3E%3Cpath d='M10 24h50l-4 40a4 4 0 0 1-4 3.500H18a4 4 0 0 1-4-3.500z' fill='%23cbd5e1'/%3E%3Cpath d='M12 42h46l-1.500 14h-43z' fill='%23fff' opacity='.75'/%3E%3Cpath d='M22 54l8-9 5 5 4-4 8 8z' fill='%2364748b'/%3E%3Cellipse cx='35' cy='24' rx='25' ry='6.500' fill='%23fdb515'/%3E%3Cpath d='M46 27v15a3.500 3.500 0 0 0 7 0V26zM37 29v6a2.800 2.800 0 0 0 5.600 0v-6z' fill='%23fdb515'/%3E%3C/svg%3E") center/contain no-repeat}
+  .toast{border-radius:12px 12px 12px 4px}
+  .toast.ok::before{content:'✓';margin-inline-end:8px;font-weight:900}
+  /* رشة دهان لما الفاتورة تتحفظ */
+  .splash{position:fixed;inset:0;z-index:9500;pointer-events:none;overflow:hidden}
+  .splash i{position:absolute;left:50%;top:42%;width:var(--z);height:var(--z);margin:calc(var(--z)/-2);background:var(--c);border-radius:56% 44% 42% 58%/48% 60% 40% 52%;animation:fxfly .95s cubic-bezier(.12,.75,.3,1) both}
+  &[data-theme=dark]{
+    .main,.cshell,.login-side{background-blend-mode:normal;background-color:var(--bg)}
+    .hero{box-shadow:none}
+    table.t tbody tr:hover td{background-color:color-mix(in srgb,var(--pri) 18%,transparent)}
+    .empty::before{opacity:.6}
+  }
+}
+@keyframes fxink{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes fxdab{from{transform:scale(.1)}to{transform:scale(1);opacity:0}}
+@keyframes fxgrow{from{transform:scaleY(0)}}
+@keyframes fxfly{0%{transform:scale(.2);opacity:1}60%{opacity:.95}100%{transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r));opacity:0}}
+@media print{.splash{display:none}}
