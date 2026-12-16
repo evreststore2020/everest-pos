@@ -495,14 +495,26 @@ tr.fresh td{animation:flash 2.5s ease-out}
 .kin svg{width:20px;height:20px;opacity:.5;flex:none}
 .kin input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ink)}
 .kl{max-height:min(56vh,460px);overflow:auto;padding:6px}
+.ktabs{display:flex;gap:6px;padding:8px 12px 4px;overflow-x:auto;scrollbar-width:none}
+.ktabs[hidden]{display:none}
+.ktabs .chip{flex:none;padding:4px 11px;font-size:12px}
+.knote{margin:6px 10px 2px;padding:7px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-weight:700}
+.kg .btn{float:left;padding:0 6px;font-size:11px;color:var(--pri)}
 .kg{font-size:11px;font-weight:800;color:var(--ink3);padding:10px 12px 4px}
 .ki{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;transition:background .08s}
 .ki svg{width:17px;height:17px;opacity:.55;flex:none}
-.ki b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ki b{font-weight:700;line-height:1.45}
+.ki .small b{color:var(--ink);white-space:nowrap}
 .ki .small{margin-inline-start:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
 .ki.on{background:var(--pri-soft);color:var(--pri2)}
 .ki.on svg{opacity:1;color:var(--pri)}
 .kft{display:flex;gap:16px;padding:9px 16px;border-top:1px solid var(--line);background:#f8fafd}
+@media (max-width:860px){
+  .ki{flex-wrap:wrap;row-gap:0}
+  .ki>b{flex:1;min-width:0}
+  .ki .small{flex-basis:100%;max-width:100%;margin-inline-start:27px}
+  .kft,.kin kbd{display:none}
+}
 kbd{display:inline-block;font:600 11px/1 var(--font);padding:3px 6px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;background:var(--card);color:var(--ink2);margin:0 2px;direction:ltr}
 .kbtn{color:var(--ink2);gap:8px}
 .kbtn svg{width:16px;height:16px;opacity:.6}
