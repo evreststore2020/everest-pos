@@ -635,3 +635,8 @@ input.cbxin{padding-left:30px;background-image:url("data:image/svg+xml,%3Csvg xm
 @keyframes fxgrow{from{transform:scaleY(0)}}
 @keyframes fxfly{0%{transform:scale(.2);opacity:1}60%{opacity:.95}100%{transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r));opacity:0}}
 @media print{.splash{display:none}}
+
+/* شيت المصروفات */
+.exrow{display:grid;grid-template-columns:20px minmax(150px,1.3fr) 110px 130px minmax(170px,1.6fr) 36px;gap:8px;align-items:start;margin-bottom:8px}
+.exrow>span{padding-top:10px;text-align:center}.exrow label.f{display:none}.exrow:first-child label.f{display:block}.exrow:first-child>span,.exrow:first-child>button{margin-top:22px}.exrow .attach{margin-top:4px}
+@media(max-width:760px){.exrow{grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;padding:10px;position:relative}.exrow>span{display:none}.exrow label.f{display:block}.exrow:first-child>button,.exrow>button{grid-column:1/-1;margin-top:0}}
