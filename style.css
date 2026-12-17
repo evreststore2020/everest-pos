@@ -311,7 +311,7 @@ table.t th.asc,table.t th.desc{color:var(--pri)}
 .picker .dd div.on,.picker .dd div:hover{background:var(--pri-soft)}
 
 /* ---------- Modal ---------- */
-.ov{position:fixed;inset:0;background:rgba(11,19,36,.5);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:100;padding:16px;animation:fade .14s}
+.ov{position:fixed;inset:0;background:rgba(11,19,36,.5);backdrop-filter:blur(3px);display:grid;grid-template-columns:minmax(0,1fr);place-items:center;z-index:100;padding:16px;animation:fade .14s}
 .modal{background:var(--card);border-radius:20px;width:100%;max-width:520px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:var(--sh2);animation:pop .16s ease-out}
 .modal.wide{max-width:860px}.modal.xwide{max-width:1120px}
 .modal .mh{display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line2);font-weight:800;font-size:17px}
