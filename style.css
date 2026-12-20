@@ -309,6 +309,14 @@ table.t th.asc,table.t th.desc{color:var(--pri)}
 .picker .dd{position:absolute;top:100%;right:0;left:0;z-index:50;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh2);max-height:320px;overflow:auto;margin-top:6px}
 .picker .dd div{padding:9px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line2)}
 .picker .dd div.on,.picker .dd div:hover{background:var(--pri-soft)}
+.picker .dd{min-width:min(300px,86vw)}
+.picker .dd .ddh{display:block;padding:6px 12px;font-size:12px;font-weight:700;color:var(--ink3);background:var(--line2);cursor:default}
+.picker .dd .ddh:hover{background:var(--line2)}
+.picker .dd .ddadd{color:var(--pri);font-weight:700;position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line)}
+input.in.pkin{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;padding-left:32px}
+.glwh{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--pri-soft)}
+.glwh>div{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed var(--line)}.glwh>b+div{border-top:0}.glwh .t{flex:1;min-width:0}
+.jx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--pri-soft);font-size:13px}.jx input.in{width:150px}
 
 /* ---------- Modal ---------- */
 .ov{position:fixed;inset:0;background:rgba(11,19,36,.5);backdrop-filter:blur(3px);display:grid;grid-template-columns:minmax(0,1fr);place-items:center;z-index:100;padding:16px;animation:fade .14s}
@@ -731,3 +739,5 @@ input.cbxin{padding-left:30px;background-image:url("data:image/svg+xml,%3Csvg xm
   .whl td[data-t]::before{content:attr(data-t);display:block;font-size:11px;color:var(--ink3);margin-bottom:2px}.whl td .in:not(.whq .in){width:100%!important}.whl td[data-t=الإجمالي] b{font-size:16px}
 }
 @container (max-width:520px){.whl tr[data-i]{grid-template-columns:1fr 1fr}.whl td.nm>div{display:block}}
+
+@media (max-width:700px){.jx{max-width:calc(100vw - 110px)}.jx input.in{width:130px}}
